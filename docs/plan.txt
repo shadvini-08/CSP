@@ -1,0 +1,670 @@
+
+
+I think we've now reached the point where we should **freeze the scope**. Every successful hackathon project I've seen has one thing in common: they stop adding features early and focus on execution and storytelling.
+
+This would be the project I'd build if I were your technical lead.
+
+---
+
+# 🚀 Project Vision
+
+## CloudCompass AI
+
+### *An AI-Assisted Architecture Decision Intelligence Platform*
+
+> CloudCompass AI helps engineers and solution architects design cloud-native applications by validating requirements, identifying architectural risks, selecting optimal architecture patterns, mapping them to cloud services, generating deployment assets, and optionally deploying infrastructure—all with deterministic engineering logic and AI-powered explanations.
+
+---
+
+# Product Philosophy
+
+Unlike existing AI architecture generators,
+
+CloudCompass AI **doesn't ask AI to design architectures.**
+
+Instead:
+
+```text
+Business Requirements
+        │
+        ▼
+Engineering Validation
+        │
+        ▼
+Architecture Intelligence Engine
+        │
+        ▼
+Cloud Pattern Selection
+        │
+        ▼
+Cloud Service Mapping
+        │
+        ▼
+Deployment Assets
+        │
+        ▼
+AI Explanation
+```
+
+AI explains.
+
+The engine decides.
+
+---
+
+# Product Workflow
+
+```text
+User Requirements
+        │
+        ▼
+Requirement Normalization
+        │
+        ▼
+Requirement Conflict Detection ⭐
+        │
+        ▼
+Architecture Intelligence Engine ⭐
+        │
+        ▼
+Pattern Selection
+        │
+        ▼
+Cloud Service Mapping
+        │
+        ▼
+Architecture Diagram
+        │
+        ▼
+Terraform Generation
+        │
+        ▼
+Architecture Evolution Roadmap ⭐
+        │
+        ▼
+AI Architecture Mentor ⭐
+        │
+        ▼
+Launch Architecture (Optional)
+```
+
+---
+
+# MVP Features (Must Build)
+
+## 1. Requirement Conflict Detection ⭐
+
+**Purpose**
+
+Acts like a senior architect before design begins.
+
+### Example
+
+```
+Budget
+
+₹30,000/month
+
+Traffic
+
+Enterprise
+
+Compliance
+
+HIPAA
+
+Latency
+
+Ultra Low
+```
+
+↓
+
+```
+Architectural Review
+
+3 Risks Detected
+
+Budget insufficient
+
+Compliance constraints
+
+Latency expectation conflict
+```
+
+Implementation
+
+```
+rules/
+
+validation_rules.json
+```
+
+Future
+
+```
+Knowledge Graph
+```
+
+---
+
+## 2. Architecture Intelligence Engine ⭐
+
+This is the heart of the project.
+
+Instead of
+
+```
+if AI
+
+then Bedrock
+```
+
+Use
+
+```
+Requirements
+
+↓
+
+Architecture Pattern Detection
+
+↓
+
+Tradeoff Evaluation
+
+↓
+
+Candidate Patterns
+
+↓
+
+Pattern Scoring
+
+↓
+
+Cloud Mapping
+```
+
+Configuration
+
+```
+patterns.json
+
+cloud_mappings.json
+
+tradeoffs.json
+
+weights.json
+```
+
+No hardcoded AWS logic.
+
+---
+
+## 3. Cloud Service Mapping
+
+Convert
+
+```
+Architecture Pattern
+```
+
+↓
+
+```
+AWS
+
+Azure
+
+GCP
+```
+
+Example
+
+```
+Event Driven
+
+↓
+
+AWS
+
+Lambda
+SQS
+SNS
+
+↓
+
+Azure
+
+Functions
+Service Bus
+
+↓
+
+GCP
+
+Cloud Run
+Pub/Sub
+```
+
+Hackathon
+
+AWS first
+
+Future
+
+Azure
+
+GCP
+
+---
+
+## 4. Architecture Diagram
+
+Generate
+
+```
+Mermaid
+
+↓
+
+PNG
+```
+
+based on selected pattern.
+
+---
+
+## 5. Terraform Generator
+
+Generate
+
+```
+main.tf
+
+variables.tf
+
+outputs.tf
+```
+
+Only AWS in MVP.
+
+Later
+
+Azure
+
+GCP
+
+---
+
+## 6. Architecture Evolution Roadmap ⭐
+
+One of the strongest differentiators.
+
+```
+Startup
+
+↓
+
+Growth
+
+↓
+
+Scale
+
+↓
+
+Enterprise
+
+↓
+
+Global
+```
+
+Example
+
+```
+Today
+
+Lambda
+
+↓
+
+Aurora
+
+↓
+
+Redis
+
+↓
+
+EKS
+
+↓
+
+Multi Region
+```
+
+Not just
+
+"What should I build"
+
+But
+
+"What should I build next"
+
+---
+
+## 7. AI Architecture Mentor ⭐
+
+Not ChatGPT.
+
+Grounded AI.
+
+Questions
+
+```
+Why Lambda?
+
+Why DynamoDB?
+
+Why not Azure?
+
+What changes at 1M users?
+
+What if budget doubles?
+```
+
+Everything is answered using the generated architecture and decision data.
+
+---
+
+## 8. Launch Architecture ⭐
+
+Optional
+
+```
+terraform init
+
+↓
+
+terraform validate
+
+↓
+
+terraform plan
+
+↓
+
+terraform apply
+```
+
+Initially
+
+AWS only.
+
+Later
+
+Provider Interface
+
+```
+DeploymentProvider
+
+AWS
+
+Azure
+
+GCP
+```
+
+---
+
+# Architecture Package
+
+Instead of only Terraform
+
+Download
+
+```
+Architecture_Package.zip
+
+│
+├── Architecture_Report.pdf
+├── Architecture_Diagram.png
+├── architecture-decisions.md
+├── terraform/
+│
+├── deployment-guide.md
+│
+└── roadmap.md
+```
+
+This makes the output feel like a professional consulting engagement.
+
+---
+
+# Future Features (Don't Build Unless Time Permits)
+
+### Multi-Architecture Simulation
+
+```
+Cost Optimized
+
+Balanced
+
+Performance Optimized
+```
+
+Compare
+
+* Cost
+* Complexity
+* Availability
+* Scalability
+
+---
+
+### FinOps
+
+Monthly Cost
+
+Optimization
+
+Savings
+
+Reserved Instances
+
+---
+
+### Compliance Packs
+
+HIPAA
+
+PCI DSS
+
+GDPR
+
+SOC2
+
+---
+
+### Cloud Migration
+
+AWS
+
+↓
+
+Azure
+
+↓
+
+GCP
+
+Migration effort
+
+Equivalent services
+
+---
+
+### Continuous Architecture Review
+
+Upload Terraform
+
+↓
+
+Review
+
+↓
+
+Suggest Improvements
+
+---
+
+# Internal Engine Design
+
+```
+backend/
+
+src/
+
+├── app.py
+
+├── routes/
+
+│      analyze.py
+
+├── engines/
+
+│      requirement_validator.py
+
+│      conflict_detector.py
+
+│      architecture_engine.py
+
+│      cloud_mapper.py
+
+│      deployment_generator.py
+
+│      roadmap_engine.py
+
+│      mentor_engine.py
+
+├── knowledge/
+
+│      patterns.json
+
+│      validation_rules.json
+
+│      cloud_mappings.json
+
+│      tradeoffs.json
+
+│      evolution_rules.json
+
+│      scoring_profiles.json
+
+├── models/
+
+├── repositories/
+
+└── utils/
+```
+
+Everything configurable.
+
+Nothing hardcoded.
+
+---
+
+# Four-Day Execution Plan
+
+## Day 1 — Foundation
+
+* [ ] Freeze requirements and request/response models
+* [ ] Refactor the SAM Hello World into a single `POST /analyze` endpoint
+* [ ] Build the React shell (Home, New Deployment, Recommendation)
+* [ ] Implement the request flow from frontend → API → backend → frontend
+* [ ] Create the engine interfaces (validator, architecture engine, cloud mapper, roadmap, mentor)
+* [ ] Add placeholder knowledge files (`patterns.json`, `validation_rules.json`, etc.)
+
+**Outcome:** A working end-to-end vertical slice with mocked responses.
+
+---
+
+## Day 2 — Intelligence Layer
+
+* [ ] Build the generic rule evaluation framework (no hardcoded business rules)
+* [ ] Implement Requirement Conflict Detection using external JSON rules
+* [ ] Build the Architecture Intelligence Engine to select patterns from the knowledge base
+* [ ] Implement AWS cloud service mapping
+* [ ] Return the first deterministic architecture recommendation
+
+**Outcome:** The platform makes explainable engineering decisions without relying on an LLM.
+
+---
+
+## Day 3 — Assets & Explanation
+
+* [ ] Generate Mermaid architecture diagrams
+* [ ] Generate Terraform for AWS
+* [ ] Build the Architecture Evolution Roadmap
+* [ ] Integrate Bedrock for the AI Architecture Mentor (grounded on generated outputs)
+* [ ] Assemble the downloadable Architecture Package
+
+**Outcome:** The recommendation becomes deployment-ready and explainable.
+
+---
+
+## Day 4 — Launch & Polish
+
+* [ ] Add Terraform validation and optional AWS deployment
+* [ ] Improve UI/UX and loading states
+* [ ] Add error handling and logging
+* [ ] Create demo data and example scenarios
+* [ ] Prepare architecture diagram, pitch deck, and demo script
+
+**Outcome:** A polished hackathon submission with a smooth end-to-end demo.
+
+---
+
+# Final Hackathon Pitch
+
+> **CloudCompass AI is an AI-assisted Architecture Decision Intelligence Platform. Instead of asking an LLM to generate cloud architectures, it follows the workflow of an experienced Solution Architect: validating requirements, detecting engineering conflicts, selecting architecture patterns through deterministic reasoning, mapping them to cloud services, generating deployment-ready assets, showing how the architecture evolves as the business grows, and optionally deploying the infrastructure. AI is used to explain engineering decisions—not to make opaque ones.**
+
+## Final Build Checklist
+
+### Foundation
+
+* [ ] React + AWS SAM application
+* [ ] Single Analyze API
+* [ ] Modular engine architecture
+* [ ] External knowledge base (JSON)
+
+### Core Intelligence
+
+* [ ] Requirement Conflict Detection
+* [ ] Architecture Intelligence Engine
+* [ ] Pattern Selection
+* [ ] Cloud Service Mapping
+
+### Outputs
+
+* [ ] Architecture Diagram
+* [ ] Terraform Generator
+* [ ] Architecture Package (ZIP)
+
+### Differentiators
+
+* [ ] Architecture Evolution Roadmap
+* [ ] AI Architecture Mentor
+* [ ] Optional AWS Deployment ("Launch Architecture")
+
+### Stretch Goals
+
+* [ ] Multi-Architecture Simulation
+* [ ] Azure/GCP support
+* [ ] FinOps and compliance packs
+* [ ] Architecture review from existing Terraform or cloud configuration
+
+This plan keeps the scope ambitious but realistic while giving you a coherent story: **you're building an engineering decision platform, not another AI wrapper.**
