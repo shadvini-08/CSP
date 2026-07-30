@@ -1,4 +1,6 @@
 import json
+from .routes.analyze_route import handle_analyze_request
+from .utilities.response_builder import build_response
 
 def lambda_handler(event, context):
     """Main Lambda handler entry point for CloudCompass AI API Gateway requests.
@@ -15,38 +17,11 @@ def lambda_handler(event, context):
 
     # Handle CORS preflight OPTIONS request
     if http_method == "OPTIONS":
-        return {
-            "statusCode": 200,
-            "headers": {
-                "Content-Type": "application/json",
-                "Access-Control-Allow-Origin": "*",
-                "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
-                "Access-Control-Allow-Methods": "POST,OPTIONS",
-            },
-            "body": json.dumps({"status": "ok"}),
-        }
+        return build_response(200, {"status": "ok"})
 
     # Route POST /analyze
     if path == "/analyze" or path.endswith("/analyze"):
-        return {
-            "statusCode": 200,
-            "headers": {
-                "Content-Type": "application/json",
-                "Access-Control-Allow-Origin": "*",
-                "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
-                "Access-Control-Allow-Methods": "POST,OPTIONS",
-            },
-            "body": json.dumps({
-                "message": "CloudCompass backend initialized successfully."
-            }),
-        }
+        return handle_analyze_request(event)
 
     # Fallback for unhandled paths
-    return {
-        "statusCode": 404,
-        "headers": {
-            "Content-Type": "application/json",
-            "Access-Control-Allow-Origin": "*",
-        },
-        "body": json.dumps({"error": f"Resource not found: {http_method} {path}"}),
-    }
+    return build_response(404, {"error": f"Resource not found: {http_method} {path}"})
