@@ -6,7 +6,7 @@ from src import app
 def apigw_event():
     """Generates API GW Event for /analyze"""
     return {
-        "body": '{ "workloadType": "test"}',
+        "body": json.dumps({"workload_type": "web", "requirements": {"provider": "aws"}}),
         "resource": "/analyze",
         "requestContext": {
             "resourceId": "123456",
@@ -30,4 +30,9 @@ def test_lambda_handler(apigw_event):
 
     assert ret["statusCode"] == 200
     assert "message" in data
-    assert data["message"] == "CloudCompass backend initialized successfully."
+    assert data["message"] == "Analysis completed successfully."
+    assert "validation" in data
+    assert "recommendation" in data
+    assert "cloud_mapping" in data
+    assert "roadmap" in data
+    assert "mentor_guidance" in data
