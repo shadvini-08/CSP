@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "tradeoffs": [
+    {
+      "dimension": "cost_vs_availability",
+      "description": "Multi-region deployment increases availability (99.99%) but doubles compute and data replication costs.",
+      "mitigation": "Use active-passive failover for non-critical workloads."
+    },
+    {
+      "dimension": "serverless_vs_containers",
+      "description": "Serverless reduces ops overhead but introduces cold starts and memory duration caps.",
+      "mitigation": "Use provisioned concurrency or container orchestrators for predictable latency."
+    }
+  ]
+}

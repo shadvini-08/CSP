@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "mappings": {
+    "compute_serverless": {
+      "aws": "AWS Lambda",
+      "gcp": "Google Cloud Functions",
+      "azure": "Azure Functions"
+    },
+    "api_gateway": {
+      "aws": "Amazon API Gateway",
+      "gcp": "GCP API Gateway",
+      "azure": "Azure API Management"
+    },
+    "database_nosql": {
+      "aws": "Amazon DynamoDB",
+      "gcp": "Google Cloud Firestore",
+      "azure": "Azure Cosmos DB"
+    }
+  }
+}

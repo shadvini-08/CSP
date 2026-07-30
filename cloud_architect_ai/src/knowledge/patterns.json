@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "patterns": [
+    {
+      "id": "serverless_web_app",
+      "name": "Serverless Web Application",
+      "category": "web",
+      "components": ["frontend_cdn", "api_gateway", "compute_serverless", "database_nosql"]
+    },
+    {
+      "id": "containerized_microservices",
+      "name": "Containerized Microservices",
+      "category": "microservices",
+      "components": ["load_balancer", "container_orchestrator", "database_relational", "cache"]
+    }
+  ]
+}
