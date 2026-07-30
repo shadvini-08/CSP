@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "profiles": {
+    "cost_optimized": {
+      "costWeight": 0.5,
+      "performanceWeight": 0.2,
+      "reliabilityWeight": 0.2,
+      "operationalEaseWeight": 0.1
+    },
+    "high_performance": {
+      "costWeight": 0.1,
+      "performanceWeight": 0.5,
+      "reliabilityWeight": 0.3,
+      "operationalEaseWeight": 0.1
+    }
+  }
+}

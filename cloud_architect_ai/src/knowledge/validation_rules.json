@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "VAL-001",
+      "field": "workloadType",
+      "required": true,
+      "allowedValues": ["web", "microservices", "data_pipeline", "ai_ml"]
+    },
+    {
+      "id": "VAL-002",
+      "field": "availabilityTarget",
+      "type": "float",
+      "min": 99.0,
+      "max": 99.999
+    }
+  ]
+}

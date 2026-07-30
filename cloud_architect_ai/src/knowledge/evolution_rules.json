@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "stages": [
+    {
+      "phase": "MVP",
+      "focus": "Rapid market validation, low operational cost",
+      "recommendedArchitecture": "serverless_web_app"
+    },
+    {
+      "phase": "Growth",
+      "focus": "High throughput, team domain boundaries",
+      "recommendedArchitecture": "containerized_microservices"
+    }
+  ]
+}

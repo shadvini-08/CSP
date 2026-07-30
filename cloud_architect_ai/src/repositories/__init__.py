@@ -1,1 +1,4 @@
-"""Repositories for cloud catalog and pattern storage."""
+"""Repositories package."""
+from .knowledge_repository import KnowledgeRepository
+
+__all__ = ["KnowledgeRepository"]
