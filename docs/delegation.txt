@@ -1,0 +1,823 @@
+This is the point where you stop thinking in terms of **files** and start thinking in terms of **a request flowing through the system**.
+
+Let's build the mental model first. Once everyone understands this, they'll know exactly what to work on.
+
+---
+
+# The Complete Flow
+
+Imagine a user wants to deploy a Netflix-like application.
+
+They answer the wizard.
+
+```text
+Project Name: StreamX
+
+Application Type: Video Streaming
+
+Users: 2 Million
+
+Budget: High
+
+Performance: Low Latency
+
+Authentication: OAuth
+
+Database: NoSQL
+
+High Availability: Yes
+```
+
+The frontend sends ONE request.
+
+```
+POST /analyze
+```
+
+Now what happens?
+
+---
+
+# Step 1 — app.py
+
+```
+src/app.py
+```
+
+### Responsibility
+
+Nothing intelligent.
+
+It is only the Lambda entry point.
+
+Think of it like a receptionist.
+
+```
+Request arrives
+
+↓
+
+Pass request to Analyze Route
+
+↓
+
+Return response
+```
+
+It should NEVER contain recommendation logic.
+
+---
+
+# Step 2 — analyze_route.py
+
+```
+routes/analyze_route.py
+```
+
+### Responsibility
+
+Receive HTTP request.
+
+Convert JSON into your model.
+
+Call AnalyzeService.
+
+Return JSON response.
+
+Nothing more.
+
+Flow
+
+```
+HTTP Request
+
+↓
+
+Parse JSON
+
+↓
+
+AnalyzeRequest
+
+↓
+
+AnalyzeService
+
+↓
+
+Return Response
+```
+
+---
+
+# Step 3 — Analyze Service
+
+```
+services/analyze_service.py
+```
+
+This is the conductor of the orchestra.
+
+It doesn't decide architectures.
+
+It simply decides who should execute next.
+
+Imagine this:
+
+```
+RequirementValidator
+
+↓
+
+ConflictDetector
+
+↓
+
+ArchitectureEngine
+
+↓
+
+CloudMapper
+
+↓
+
+RoadmapEngine
+
+↓
+
+Build Response
+```
+
+The service coordinates.
+
+Nothing else.
+
+---
+
+# Step 4 — Requirement Validator
+
+```
+engines/requirement_validator.py
+```
+
+This checks
+
+"Did the user answer enough questions?"
+
+Example
+
+```
+Application Type
+
+×
+
+Expected Users
+
+×
+
+Budget
+```
+
+↓
+
+Valid
+
+or
+
+Invalid
+
+Example
+
+```
+Budget missing
+
+↓
+
+Return Validation Error
+```
+
+No architecture decisions.
+
+Only validation.
+
+---
+
+# Step 5 — Conflict Detector
+
+```
+engines/conflict_detector.py
+```
+
+Now the request is valid.
+
+But...
+
+Some requirements may contradict each other.
+
+Example
+
+```
+Budget = Low
+
+AND
+
+Need Kubernetes
+
+AND
+
+Need Multi Region
+
+AND
+
+Need 99.999%
+```
+
+These don't fit.
+
+Conflict Detector says
+
+```
+Warning
+
+High Availability conflicts with Low Budget.
+
+Suggested Action
+
+Increase Budget
+
+or
+
+Reduce Availability Requirement
+```
+
+It does NOT recommend architecture.
+
+It only finds conflicts.
+
+---
+
+# Step 6 — Architecture Engine
+
+```
+engines/architecture_engine.py
+```
+
+Now comes the brain.
+
+It receives
+
+```
+Application Type
+
+Traffic
+
+Performance
+
+Processing Mode
+
+Authentication
+
+Database
+
+Requirements
+```
+
+It compares against
+
+```
+patterns.json
+```
+
+Example
+
+```
+Pattern
+
+Serverless
+
+Supports
+
+Medium Scale
+
+Low Cost
+
+↓
+
+Score
+
+88
+```
+
+Pattern
+
+```
+Microservices
+
+↓
+
+Score
+
+95
+```
+
+Pattern
+
+```
+Monolith
+
+↓
+
+Score
+
+40
+```
+
+Choose highest score.
+
+Return
+
+```
+Architecture Pattern
+
+Microservices
+```
+
+No AWS.
+
+No Azure.
+
+Just pattern.
+
+---
+
+# Step 7 — Cloud Mapper
+
+```
+engines/cloud_mapper.py
+```
+
+Now we know
+
+```
+Microservices
+```
+
+Cloud Mapper asks
+
+"What AWS services implement Microservices?"
+
+Reads
+
+```
+cloud_mappings.json
+```
+
+Returns
+
+```
+ECS
+
+ALB
+
+RDS
+
+SQS
+
+CloudWatch
+
+ECR
+```
+
+That's all.
+
+---
+
+# Step 8 — Roadmap Engine
+
+```
+roadmap_engine.py
+```
+
+This generates
+
+```
+Phase 1
+
+Networking
+
+IAM
+
+↓
+
+Phase 2
+
+Compute
+
+↓
+
+Phase 3
+
+Database
+
+↓
+
+Phase 4
+
+Monitoring
+```
+
+---
+
+# Step 9 — Terraform Generator
+
+```
+terraform_generator.py
+```
+
+Input
+
+```
+AWS Services
+```
+
+↓
+
+Output
+
+Terraform
+
+---
+
+# Step 10 — Mentor Engine
+
+```
+mentor_engine.py
+```
+
+This is the ONLY AI.
+
+It receives
+
+```
+Recommendation
+```
+
+and explains
+
+```
+We chose ECS because...
+
+We avoided Lambda because...
+
+Aurora was selected because...
+```
+
+Notice
+
+It NEVER decides architecture.
+
+Only explains.
+
+---
+
+# Knowledge Folder
+
+This is actually your database.
+
+```
+knowledge/
+```
+
+Think of it like this
+
+---
+
+## patterns.json
+
+Contains
+
+```
+Serverless
+
+Microservices
+
+Monolith
+
+Event Driven
+
+N Tier
+
+CQRS
+
+etc.
+```
+
+Each pattern
+
+```
+Pros
+
+Cons
+
+Suitable For
+
+Limitations
+
+Requirements
+```
+
+---
+
+## validation_rules.json
+
+Contains
+
+```
+Required fields
+
+Allowed values
+
+Budget limits
+
+Traffic ranges
+
+Supported Regions
+```
+
+Requirement Validator uses this.
+
+---
+
+## tradeoffs.json
+
+Contains
+
+```
+Low Budget
+
+×
+
+High Availability
+
+↓
+
+Conflict
+```
+
+```
+Event Driven
+
+×
+
+Strong ACID
+
+↓
+
+Conflict
+```
+
+Conflict Detector uses this.
+
+---
+
+## cloud_mappings.json
+
+Contains
+
+```
+Microservices
+
+↓
+
+AWS
+
+ECS
+
+ALB
+
+RDS
+
+ECR
+```
+
+Cloud Mapper uses this.
+
+---
+
+## evolution_rules.json
+
+Contains
+
+```
+Monolith
+
+↓
+
+Future
+
+Microservices
+```
+
+Roadmap uses this.
+
+---
+
+## scoring_profiles.json
+
+Contains
+
+Weights.
+
+Example
+
+```
+Performance
+
+40%
+
+Cost
+
+20%
+
+Availability
+
+30%
+
+Security
+
+10%
+```
+
+Architecture Engine uses these.
+
+---
+
+# Repositories
+
+```
+repositories/
+```
+
+These DO NOT contain logic.
+
+Example
+
+```
+KnowledgeRepository
+
+↓
+
+Load patterns.json
+
+↓
+
+Return objects
+```
+
+Simple.
+
+---
+
+# Utilities
+
+```
+utilities/
+```
+
+Reusable helpers.
+
+Example
+
+```
+Logger
+
+Response Builder
+
+Date Formatter
+
+UUID Generator
+```
+
+Nothing domain-specific.
+
+---
+
+# Models
+
+```
+models/
+```
+
+This is the contract.
+
+Everyone imports these.
+
+Nobody creates random dictionaries.
+
+Example
+
+```
+AnalyzeRequest
+
+Conflict
+
+Recommendation
+
+CloudRecommendation
+
+Roadmap
+```
+
+---
+
+# Now let's assign ownership based on dependencies
+
+## 👤 You (Backend Lead)
+
+**Files:**
+
+* `app.py`
+* `routes/analyze_route.py`
+* `services/analyze_service.py`
+* `models/`
+* Integration of all engines
+
+**Goal:** Make the entire request flow work end-to-end.
+
+---
+
+## 👤 Person 2 (Frontend)
+
+**Works with:**
+
+* `API.md`
+* `MODELS.md`
+
+**Builds:**
+
+* Guided Wizard
+* Recommendation screen
+* API integration
+
+They don't need to know how the engines work.
+
+---
+
+## 👤 Person 3 (Decision Engine)
+
+**Files:**
+
+* `requirement_validator.py`
+* `conflict_detector.py`
+* `architecture_engine.py`
+* `validation_rules.json`
+* `tradeoffs.json`
+* `patterns.json`
+* `scoring_profiles.json`
+
+**Goal:** Turn user requirements into an architecture pattern.
+
+---
+
+## 👤 Person 4 (Cloud & Outputs)
+
+**Files:**
+
+* `cloud_mapper.py`
+* `roadmap_engine.py`
+* `terraform_generator.py`
+* `cloud_mappings.json`
+* `evolution_rules.json`
+
+**Goal:** Convert the chosen architecture pattern into cloud services, a deployment roadmap, and Terraform.
+
+---
+
+## 👤 Person 5 (AI)
+
+**Files:**
+
+* `mentor_engine.py`
+
+**Goal:** Explain the recommendation in human language.
+
+---
+
+# The Golden Rule
+
+Every component should have **one responsibility**.
+
+| Component            | Input                | Output               | Should NOT do            |
+| -------------------- | -------------------- | -------------------- | ------------------------ |
+| app.py               | HTTP Event           | Route call           | Business logic           |
+| Route                | JSON                 | AnalyzeService       | Architecture decisions   |
+| AnalyzeService       | Models               | Final response       | Rule evaluation          |
+| RequirementValidator | Request              | ValidationResult     | Recommend architectures  |
+| ConflictDetector     | Valid request        | Conflicts            | Choose cloud services    |
+| ArchitectureEngine   | Requirements         | Architecture pattern | Generate Terraform       |
+| CloudMapper          | Architecture pattern | Cloud services       | Explain decisions        |
+| RoadmapEngine        | Cloud services       | Deployment phases    | Select architecture      |
+| TerraformGenerator   | Cloud services       | Terraform files      | Evaluate requirements    |
+| MentorEngine         | Final recommendation | AI explanation       | Make technical decisions |
+
+This separation is what keeps the entire team consistent. Every Antigravity prompt should reference these responsibilities, so no two people implement overlapping logic or interpret the product differently.
